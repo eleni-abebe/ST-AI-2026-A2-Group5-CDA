@@ -1,0 +1,440 @@
+{
+  "benchmark": "synthetic",
+  "n_seeds": 30,
+  "device": "cpu",
+  "pso_config": {
+    "num_particles": 8,
+    "num_iterations": 5,
+    "bounds": [
+      [
+        0.05,
+        2.5
+      ],
+      [
+        0.05,
+        2.0
+      ],
+      [
+        0.05,
+        2.0
+      ],
+      [
+        0.05,
+        2.5
+      ]
+    ],
+    "w_start": 0.72,
+    "w_end": 0.35,
+    "c1": 1.49,
+    "c2": 1.49,
+    "v_max_ratio": 0.25
+  },
+  "train_config": {
+    "bottleneck_dim": 256,
+    "dropout": 0.1,
+    "batch_size": 128,
+    "source_epochs": 25,
+    "source_lr": 0.001,
+    "adapt_lr": 0.0005,
+    "short_epochs": 6,
+    "final_epochs": 12,
+    "weight_decay": 0.0001,
+    "fitness_mode": "combined",
+    "use_coral": true,
+    "use_ent": true,
+    "use_div": true,
+    "use_forget": true
+  },
+  "main": [
+    {
+      "Method": "Source-Only",
+      "n_seeds": 30,
+      "online_mean": 21.32716049382716,
+      "online_std": 3.1550740183456254,
+      "final_mean": 40.9837962962963,
+      "final_std": 2.3764736676616587,
+      "final_ci95": 0.8873898513488926,
+      "bwt_mean": 0.0,
+      "bwt_std": 0.0,
+      "latency_mean": 0.0,
+      "latency_std": 0.0,
+      "p_final": 5.2926412055136936e-24,
+      "p_online": 1.7301962688148616e-25
+    },
+    {
+      "Method": "Sequential DANN",
+      "n_seeds": 30,
+      "online_mean": 24.166666666666664,
+      "online_std": 3.5956664510475482,
+      "final_mean": 43.3275462962963,
+      "final_std": 2.6720025410168233,
+      "final_ci95": 0.9977421462489184,
+      "bwt_mean": 0.28549382716049404,
+      "bwt_std": 1.8152547283521967,
+      "latency_mean": 0.8890107491887547,
+      "latency_std": 0.8335155374729543,
+      "p_final": 4.3876491724903615e-23,
+      "p_online": 2.736449397544822e-24
+    },
+    {
+      "Method": "EcoTTA-Style",
+      "n_seeds": 30,
+      "online_mean": 11.790123456790122,
+      "online_std": 5.454844029324874,
+      "final_mean": 26.064814814814817,
+      "final_std": 3.1556913119148384,
+      "final_ci95": 1.1783545015832197,
+      "bwt_mean": -10.354938271604938,
+      "bwt_std": 3.178529248632549,
+      "latency_mean": 0.5979399843889648,
+      "latency_std": 0.4207712426177563,
+      "p_final": 1.886414006647669e-24,
+      "p_online": 1.6931984562465782e-23
+    },
+    {
+      "Method": "Fixed-Weight CDA",
+      "n_seeds": 30,
+      "online_mean": 81.1496913580247,
+      "online_std": 11.564121412587404,
+      "final_mean": 85.00578703703702,
+      "final_std": 9.811873202787016,
+      "final_ci95": 3.663813667013024,
+      "bwt_mean": -1.1265432098765424,
+      "bwt_std": 2.0888543748979105,
+      "latency_mean": 0.7432531588222546,
+      "latency_std": 0.6042771874054484,
+      "p_final": 0.15768282910586803,
+      "p_online": 0.006796876711881425
+    },
+    {
+      "Method": "Random-Search CDA",
+      "n_seeds": 30,
+      "online_mean": 82.76234567901237,
+      "online_std": 10.899521456470938,
+      "final_mean": 85.77546296296298,
+      "final_std": 9.07244390542355,
+      "final_ci95": 3.3877062296787757,
+      "bwt_mean": -1.712962962962963,
+      "bwt_std": 1.8929038540584997,
+      "latency_mean": 16.425549777222237,
+      "latency_std": 10.302657435494988,
+      "p_final": 0.03573115864741817,
+      "p_online": 0.012353015360475639
+    },
+    {
+      "Method": "SwarmCDA (Ours)",
+      "n_seeds": 30,
+      "online_mean": 82.23765432098767,
+      "online_std": 11.24532034371556,
+      "final_mean": 85.48032407407406,
+      "final_std": 9.13563846284978,
+      "final_ci95": 3.411303465231443,
+      "bwt_mean": -1.5817901234567902,
+      "bwt_std": 1.7650926399641416,
+      "latency_mean": 15.827531694245286,
+      "latency_std": 6.194082915830259,
+      "p_final": NaN,
+      "p_online": NaN
+    }
+  ],
+  "ablation": [
+    {
+      "Method": "Full SwarmCDA",
+      "n_seeds": 5,
+      "online_mean": 77.82407407407408,
+      "online_std": 13.183678193634202,
+      "final_mean": 82.60416666666667,
+      "final_std": 10.471067437435456,
+      "final_ci95": 13.001547459827352,
+      "bwt_mean": -1.0185185185185177,
+      "bwt_std": 1.0169390109485548,
+      "latency_mean": 11.868310324799314,
+      "latency_std": 1.6538136560223342,
+      "p_final": NaN,
+      "p_online": NaN
+    },
+    {
+      "Method": "w/o PSO (Fixed Weights)",
+      "n_seeds": 5,
+      "online_mean": 77.68518518518519,
+      "online_std": 13.169648565814152,
+      "final_mean": 82.74305555555557,
+      "final_std": 10.504978656893604,
+      "final_ci95": 13.04365380016372,
+      "bwt_mean": -0.6944444444444433,
+      "bwt_std": 1.1457748769226468,
+      "latency_mean": 0.5333147027334538,
+      "latency_std": 0.04946916893167099,
+      "p_final": 0.8033326066306556,
+      "p_online": 0.8164481475340923
+    },
+    {
+      "Method": "w/o CORAL Alignment",
+      "n_seeds": 5,
+      "online_mean": 78.51851851851852,
+      "online_std": 12.600759878669633,
+      "final_mean": 83.02083333333333,
+      "final_std": 9.937928255777226,
+      "final_ci95": 12.33956773193051,
+      "bwt_mean": -1.1574074074074066,
+      "bwt_std": 1.2248848662336078,
+      "latency_mean": 11.157307095530996,
+      "latency_std": 0.6621666046360125,
+      "p_final": 0.43199999999999955,
+      "p_online": 0.24681193532186088
+    },
+    {
+      "Method": "w/o Entropy Min.",
+      "n_seeds": 5,
+      "online_mean": 25.74074074074074,
+      "online_std": 4.384115039279945,
+      "final_mean": 42.326388888888886,
+      "final_std": 2.8219149685109537,
+      "final_ci95": 3.5038702223923597,
+      "bwt_mean": -2.6388888888888884,
+      "bwt_std": 1.8561870552527262,
+      "latency_mean": 12.207414961267082,
+      "latency_std": 2.159802249781988,
+      "p_final": 0.0003038244007623988,
+      "p_online": 0.00024466981482769055
+    },
+    {
+      "Method": "w/o Diversity Max.",
+      "n_seeds": 5,
+      "online_mean": 34.907407407407405,
+      "online_std": 7.226894855970942,
+      "final_mean": 42.01388888888889,
+      "final_std": 6.342154325558274,
+      "final_ci95": 7.874824697097983,
+      "bwt_mean": -12.222222222222221,
+      "bwt_std": 3.242393758313543,
+      "latency_mean": 12.128231364866952,
+      "latency_std": 1.388897057882423,
+      "p_final": 9.407615930591256e-05,
+      "p_online": 0.0005857440588523628
+    },
+    {
+      "Method": "w/o Forgetting Reg",
+      "n_seeds": 5,
+      "online_mean": 76.80555555555556,
+      "online_std": 12.789639891175725,
+      "final_mean": 82.15277777777777,
+      "final_std": 10.599807870448975,
+      "final_ci95": 13.1613998206134,
+      "bwt_mean": -0.6018518518518519,
+      "bwt_std": 1.6417243728238096,
+      "latency_mean": 12.130575996667542,
+      "latency_std": 1.2699969051280109,
+      "p_final": 0.30360164113502186,
+      "p_online": 0.09435533563141037
+    },
+    {
+      "Method": "Fitness: Entropy-Only",
+      "n_seeds": 5,
+      "online_mean": 16.15740740740741,
+      "online_std": 7.101616443053819,
+      "final_mean": 30.416666666666664,
+      "final_std": 4.198015748761774,
+      "final_ci95": 5.212525019129913,
+      "bwt_mean": -8.935185185185185,
+      "bwt_std": 2.7418588184881556,
+      "latency_mean": 10.953414587333585,
+      "latency_std": 0.8069589718494022,
+      "p_final": 0.0006843579727804555,
+      "p_online": 0.001572734075256128
+    },
+    {
+      "Method": "Fitness: MEDM-Only",
+      "n_seeds": 5,
+      "online_mean": 77.68518518518519,
+      "online_std": 12.293170550393821,
+      "final_mean": 82.91666666666667,
+      "final_std": 9.755183461092253,
+      "final_ci95": 12.112660099511041,
+      "bwt_mean": -0.4629629629629628,
+      "bwt_std": 1.2465659275774297,
+      "latency_mean": 11.288427181800094,
+      "latency_std": 1.6960582252138847,
+      "p_final": 0.4942551579186911,
+      "p_online": 0.8133161385102906
+    },
+    {
+      "Method": "Fitness: Transfer-Only",
+      "n_seeds": 5,
+      "online_mean": 77.54629629629629,
+      "online_std": 14.738664240492229,
+      "final_mean": 81.5625,
+      "final_std": 12.34373779105507,
+      "final_ci95": 15.326774818420336,
+      "bwt_mean": -2.129629629629629,
+      "bwt_std": 1.7735167879053666,
+      "latency_mean": 12.437112391198873,
+      "latency_std": 3.950215080733338,
+      "p_final": 0.32244682283394677,
+      "p_online": 0.7832587520263545
+    },
+    {
+      "Method": "Swarm Budget (P=6, K=4)",
+      "n_seeds": 5,
+      "online_mean": 77.36111111111111,
+      "online_std": 12.22191533004157,
+      "final_mean": 81.59722222222223,
+      "final_std": 9.291033444624759,
+      "final_ci95": 11.53634173429767,
+      "bwt_mean": -1.8981481481481484,
+      "bwt_std": 0.7209449769628463,
+      "latency_mean": 7.026596753866519,
+      "latency_std": 1.012613364359944,
+      "p_final": 0.370686481111636,
+      "p_online": 0.6163947964578587
+    },
+    {
+      "Method": "Swarm Budget (P=14, K=8)",
+      "n_seeds": 5,
+      "online_mean": 78.19444444444444,
+      "online_std": 12.581609453224592,
+      "final_mean": 82.8125,
+      "final_std": 9.960346486037198,
+      "final_ci95": 12.367403641347758,
+      "bwt_mean": -1.1111111111111114,
+      "bwt_std": 1.4118472853682325,
+      "latency_mean": 31.93836373840034,
+      "latency_std": 3.7336040035491096,
+      "p_final": 0.6340271611962763,
+      "p_online": 0.269412512676197
+    }
+  ],
+  "fitness_validity": {
+    "pooled_pearson_r": 0.6219489774720094,
+    "pooled_pearson_p": 0.0,
+    "n_evaluations": 3600,
+    "within_spearman_mean": 0.53408454281209,
+    "within_spearman_std": 0.27255920905332315,
+    "within_spearman_min": -0.4311868672155605,
+    "within_spearman_max": 0.9485119972654252,
+    "n_searches": 90,
+    "mean_selection_regret_pp": 1.6152263374485591
+  },
+  "per_domain": {
+    "Source-Only": {
+      "domains": [
+        "D0_Source",
+        "D1_StyleShift",
+        "D2_IllumShift",
+        "D3_SensorShift"
+      ],
+      "final_row_mean": [
+        99.95,
+        47.11,
+        12.43,
+        4.44
+      ],
+      "diag_mean": [
+        99.95,
+        47.11,
+        12.43,
+        4.44
+      ]
+    },
+    "Sequential DANN": {
+      "domains": [
+        "D0_Source",
+        "D1_StyleShift",
+        "D2_IllumShift",
+        "D3_SensorShift"
+      ],
+      "final_row_mean": [
+        99.95,
+        56.0,
+        13.38,
+        3.98
+      ],
+      "diag_mean": [
+        99.95,
+        55.35,
+        13.17,
+        3.98
+      ]
+    },
+    "EcoTTA-Style": {
+      "domains": [
+        "D0_Source",
+        "D1_StyleShift",
+        "D2_IllumShift",
+        "D3_SensorShift"
+      ],
+      "final_row_mean": [
+        74.31,
+        12.5,
+        8.98,
+        8.47
+      ],
+      "diag_mean": [
+        99.95,
+        17.75,
+        9.14,
+        8.47
+      ]
+    },
+    "Fixed-Weight CDA": {
+      "domains": [
+        "D0_Source",
+        "D1_StyleShift",
+        "D2_IllumShift",
+        "D3_SensorShift"
+      ],
+      "final_row_mean": [
+        94.21,
+        91.37,
+        82.78,
+        71.67
+      ],
+      "diag_mean": [
+        99.95,
+        91.39,
+        80.39,
+        71.67
+      ]
+    },
+    "Random-Search CDA": {
+      "domains": [
+        "D0_Source",
+        "D1_StyleShift",
+        "D2_IllumShift",
+        "D3_SensorShift"
+      ],
+      "final_row_mean": [
+        93.29,
+        91.53,
+        83.84,
+        74.44
+      ],
+      "diag_mean": [
+        99.95,
+        91.94,
+        81.9,
+        74.44
+      ]
+    },
+    "SwarmCDA (Ours)": {
+      "domains": [
+        "D0_Source",
+        "D1_StyleShift",
+        "D2_IllumShift",
+        "D3_SensorShift"
+      ],
+      "final_row_mean": [
+        93.36,
+        91.32,
+        83.7,
+        73.54
+      ],
+      "diag_mean": [
+        99.95,
+        91.55,
+        81.62,
+        73.54
+      ]
+    }
+  }
+}
