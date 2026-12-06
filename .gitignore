@@ -1,0 +1,19 @@
+__pycache__/
+*.pyc
+.venv/
+data/cache/
+*.aux
+*.log
+*.out
+*.toc
+
+# Large or private artefacts that must never be pushed
+*.zip
+*.pt
+*.pth
+data/
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+__MACOSX/
+.env

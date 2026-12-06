@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this software or its results, please cite it as below."
+title: "SwarmCDA: Label-Free Particle Swarm Optimization for Continual Visual Domain Adaptation"
+version: "1.0"
+license: MIT
+type: software
+authors:
+  - given-names: Blen
+    family-names: Nigussie
+    affiliation: "Addis Ababa University"
+  - given-names: Eleni
+    family-names: Abebe
+    affiliation: "Addis Ababa University"
+  - given-names: Feven
+    family-names: Muluken
+    affiliation: "Addis Ababa University"
+  - given-names: Hayat
+    family-names: Anmedjara
+    affiliation: "Addis Ababa University"
+  - given-names: Sinsine
+    family-names: Wono
+    affiliation: "Addis Ababa University"
+keywords:
+  - continual domain adaptation
+  - unsupervised domain adaptation
+  - particle swarm optimization
+  - label-free model selection
+  - catastrophic forgetting
