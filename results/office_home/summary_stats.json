@@ -1,0 +1,440 @@
+{
+  "benchmark": "office_home",
+  "n_seeds": 30,
+  "device": "cuda",
+  "pso_config": {
+    "num_particles": 10,
+    "num_iterations": 6,
+    "bounds": [
+      [
+        0.05,
+        2.5
+      ],
+      [
+        0.05,
+        2.0
+      ],
+      [
+        0.05,
+        2.0
+      ],
+      [
+        0.05,
+        2.5
+      ]
+    ],
+    "w_start": 0.72,
+    "w_end": 0.35,
+    "c1": 1.49,
+    "c2": 1.49,
+    "v_max_ratio": 0.25
+  },
+  "train_config": {
+    "bottleneck_dim": 256,
+    "dropout": 0.1,
+    "batch_size": 128,
+    "source_epochs": 25,
+    "source_lr": 0.001,
+    "adapt_lr": 0.0005,
+    "short_epochs": 6,
+    "final_epochs": 12,
+    "weight_decay": 0.0001,
+    "fitness_mode": "combined",
+    "use_coral": true,
+    "use_ent": true,
+    "use_div": true,
+    "use_forget": true
+  },
+  "main": [
+    {
+      "Method": "Source-Only",
+      "n_seeds": 30,
+      "online_mean": 57.93875330281784,
+      "online_std": 0.8376876431718852,
+      "final_mean": 62.31942310383514,
+      "final_std": 0.825506645626076,
+      "final_ci95": 0.30824924741137083,
+      "bwt_mean": 0.0,
+      "bwt_std": 0.0,
+      "latency_mean": 0.0,
+      "latency_std": 0.0,
+      "p_final": 1.508458434347527e-07,
+      "p_online": 5.560938890537551e-20
+    },
+    {
+      "Method": "Sequential DANN",
+      "n_seeds": 30,
+      "online_mean": 52.582150978309464,
+      "online_std": 1.8940444356511603,
+      "final_mean": 57.99891294556526,
+      "final_std": 1.7352222578060748,
+      "final_ci95": 0.647942639704034,
+      "bwt_mean": -0.4040778865181395,
+      "bwt_std": 1.2561243637083104,
+      "latency_mean": 0.9790440140999623,
+      "latency_std": 0.10840244369355023,
+      "p_final": 1.2188394725749314e-13,
+      "p_online": 1.8242725413437685e-21
+    },
+    {
+      "Method": "EcoTTA-Style",
+      "n_seeds": 30,
+      "online_mean": 7.063460595145438,
+      "online_std": 1.9304705394280604,
+      "final_mean": 10.465535767266262,
+      "final_std": 1.6239759554672044,
+      "final_ci95": 0.6064025877190529,
+      "bwt_mean": -18.2632237410861,
+      "bwt_std": 1.1107605284091946,
+      "latency_mean": 1.6412787122666512,
+      "latency_std": 0.17395684142383067,
+      "p_final": 3.0822195579224534e-43,
+      "p_online": 1.5939271634566648e-41
+    },
+    {
+      "Method": "Fixed-Weight CDA",
+      "n_seeds": 30,
+      "online_mean": 61.583050795717426,
+      "online_std": 2.020256085924486,
+      "final_mean": 63.04706746670056,
+      "final_std": 2.1892778230295034,
+      "final_ci95": 0.81748977418763,
+      "bwt_mean": -2.67410500907903,
+      "bwt_std": 1.1825752986812272,
+      "latency_mean": 1.9915902576444904,
+      "latency_std": 0.15595180940399753,
+      "p_final": 5.636665517489446e-05,
+      "p_online": 0.00010276528921470685
+    },
+    {
+      "Method": "Random-Search CDA",
+      "n_seeds": 30,
+      "online_mean": 62.69262244535131,
+      "online_std": 1.3767468461807255,
+      "final_mean": 63.9089243630309,
+      "final_std": 1.6860438341952968,
+      "final_ci95": 0.6295791145316801,
+      "bwt_mean": -2.634534130272458,
+      "bwt_std": 1.2307947914735429,
+      "latency_mean": 63.948688523499975,
+      "latency_std": 5.939221480132005,
+      "p_final": 0.08782055087423273,
+      "p_online": 0.27287500054207176
+    },
+    {
+      "Method": "SwarmCDA (Ours)",
+      "n_seeds": 30,
+      "online_mean": 62.82671111865339,
+      "online_std": 1.4376169726233392,
+      "final_mean": 64.13725298161545,
+      "final_std": 1.5836341570725585,
+      "final_ci95": 0.591338712630634,
+      "bwt_mean": -2.4641846454618195,
+      "bwt_std": 1.0627379541858712,
+      "latency_mean": 63.32521172122226,
+      "latency_std": 5.105652200123823,
+      "p_final": NaN,
+      "p_online": NaN
+    }
+  ],
+  "ablation": [
+    {
+      "Method": "Full SwarmCDA",
+      "n_seeds": 10,
+      "online_mean": 63.25861141611269,
+      "online_std": 1.298470084655153,
+      "final_mean": 64.92298998785975,
+      "final_std": 1.1830194831330838,
+      "final_ci95": 0.8462811571570977,
+      "bwt_mean": -2.107847906128911,
+      "bwt_std": 0.806404079811215,
+      "latency_mean": 68.7981641850342,
+      "latency_std": 1.362999890914928,
+      "p_final": NaN,
+      "p_online": NaN
+    },
+    {
+      "Method": "w/o PSO (Fixed Weights)",
+      "n_seeds": 10,
+      "online_mean": 62.77316264573756,
+      "online_std": 1.2453557060564298,
+      "final_mean": 64.28691327951125,
+      "final_std": 1.3015546087186824,
+      "final_ci95": 0.9310760778448557,
+      "bwt_mean": -2.470501413551765,
+      "bwt_std": 1.1380971324913645,
+      "latency_mean": 2.1117595245334693,
+      "latency_std": 0.12168818185753202,
+      "p_final": 0.03429748224905173,
+      "p_online": 0.21213784998371715
+    },
+    {
+      "Method": "w/o CORAL Alignment",
+      "n_seeds": 10,
+      "online_mean": 63.2285368726243,
+      "online_std": 0.8556635238034145,
+      "final_mean": 64.63438328121548,
+      "final_std": 0.9273108579223965,
+      "final_ci95": 0.6633582261963682,
+      "bwt_mean": -2.462582304832851,
+      "bwt_std": 0.950021206836507,
+      "latency_mean": 68.76854502229976,
+      "latency_std": 1.3256077948611218,
+      "p_final": 0.28780337571394604,
+      "p_online": 0.9292315967408254
+    },
+    {
+      "Method": "w/o Entropy Min.",
+      "n_seeds": 10,
+      "online_mean": 51.74561704417346,
+      "online_std": 1.6578417670112455,
+      "final_mean": 51.64294755309409,
+      "final_std": 2.0157667637707988,
+      "final_ci95": 1.4419926752895782,
+      "bwt_mean": -8.301576780543868,
+      "bwt_std": 1.0287163119560363,
+      "latency_mean": 68.75880256563278,
+      "latency_std": 1.434800152201842,
+      "p_final": 5.4403091954554674e-08,
+      "p_online": 3.265955146799636e-08
+    },
+    {
+      "Method": "w/o Diversity Max.",
+      "n_seeds": 10,
+      "online_mean": 40.101217264379656,
+      "online_std": 2.35976900774703,
+      "final_mean": 41.15868349739139,
+      "final_std": 2.7614481289290844,
+      "final_ci95": 1.9754209895091908,
+      "bwt_mean": -10.636195741687,
+      "bwt_std": 1.973928296447017,
+      "latency_mean": 68.20697183013232,
+      "latency_std": 1.3348033726919504,
+      "p_final": 3.118669052352685e-10,
+      "p_online": 3.7845542203736826e-10
+    },
+    {
+      "Method": "w/o Forgetting Reg",
+      "n_seeds": 10,
+      "online_mean": 63.64880392805601,
+      "online_std": 0.9408969514116449,
+      "final_mean": 66.34184060083325,
+      "final_std": 0.8923265166512628,
+      "final_ci95": 0.6383319360672282,
+      "bwt_mean": -0.6062396007742011,
+      "bwt_std": 0.7072687949292596,
+      "latency_mean": 68.92642064903275,
+      "latency_std": 1.5274421086078482,
+      "p_final": 0.00014509502328087593,
+      "p_online": 0.18979805403663186
+    },
+    {
+      "Method": "Fitness: Entropy-Only",
+      "n_seeds": 10,
+      "online_mean": 12.950396962304293,
+      "online_std": 6.757370914672131,
+      "final_mean": 15.51895068221396,
+      "final_std": 6.055821771642584,
+      "final_ci95": 4.332073925672028,
+      "bwt_mean": -17.671685859848218,
+      "bwt_std": 1.8643774525725147,
+      "latency_mean": 68.48177460283158,
+      "latency_std": 1.4535148835323308,
+      "p_final": 3.814472781974501e-10,
+      "p_online": 1.4800919268900736e-09
+    },
+    {
+      "Method": "Fitness: MEDM-Only",
+      "n_seeds": 10,
+      "online_mean": 63.462067677928665,
+      "online_std": 1.1263570263786424,
+      "final_mean": 65.89819357891612,
+      "final_std": 0.9802937398256254,
+      "final_ci95": 0.7012598966640711,
+      "bwt_mean": -1.0110327132030352,
+      "bwt_std": 0.7734802502222867,
+      "latency_mean": 68.70927881140042,
+      "latency_std": 1.3733154604054136,
+      "p_final": 0.013020495592298096,
+      "p_online": 0.4819577929933196
+    },
+    {
+      "Method": "Fitness: Transfer-Only",
+      "n_seeds": 10,
+      "online_mean": 62.75734258874379,
+      "online_std": 1.4234457693836318,
+      "final_mean": 65.10285495169886,
+      "final_std": 1.2311819537816027,
+      "final_ci95": 0.8807345131441252,
+      "bwt_mean": -1.366759126974506,
+      "bwt_std": 1.1851813288184454,
+      "latency_mean": 68.7345045365665,
+      "latency_std": 1.444189754068799,
+      "p_final": 0.6481511782366651,
+      "p_online": 0.36888265230311723
+    },
+    {
+      "Method": "Swarm Budget (P=6, K=4)",
+      "n_seeds": 10,
+      "online_mean": 63.463044640754546,
+      "online_std": 1.0807994722884315,
+      "final_mean": 65.17417682481081,
+      "final_std": 1.1372900719932353,
+      "final_ci95": 0.8135683070922353,
+      "bwt_mean": -1.9773653481693352,
+      "bwt_std": 1.015015891530545,
+      "latency_mean": 28.785354123033112,
+      "latency_std": 0.6454408336835643,
+      "p_final": 0.40462415759600145,
+      "p_online": 0.519341529964972
+    },
+    {
+      "Method": "Swarm Budget (P=14, K=8)",
+      "n_seeds": 10,
+      "online_mean": 63.16703836352789,
+      "online_std": 0.9888174651486835,
+      "final_mean": 64.65290130725978,
+      "final_std": 0.9227315268631046,
+      "final_ci95": 0.6600823700983778,
+      "bwt_mean": -2.3763930943440674,
+      "bwt_std": 0.9175461185193566,
+      "latency_mean": 126.13107797303238,
+      "latency_std": 2.695285162398862,
+      "p_final": 0.28665419676160264,
+      "p_online": 0.6303694371266604
+    }
+  ],
+  "fitness_validity": {
+    "pooled_pearson_r": 0.8830630057109979,
+    "pooled_pearson_p": 0.0,
+    "n_evaluations": 5400,
+    "within_spearman_mean": 0.4551141004560612,
+    "within_spearman_std": 0.2701696475725386,
+    "within_spearman_min": -0.14979248815810622,
+    "within_spearman_max": 0.9014117019365309,
+    "n_searches": 90,
+    "mean_selection_regret_pp": 0.9749923358706525
+  },
+  "per_domain": {
+    "Source-Only": {
+      "domains": [
+        "Art",
+        "Clipart",
+        "Product",
+        "Real World"
+      ],
+      "final_row_mean": [
+        75.46,
+        38.34,
+        63.3,
+        72.18
+      ],
+      "diag_mean": [
+        75.46,
+        38.34,
+        63.3,
+        72.18
+      ]
+    },
+    "Sequential DANN": {
+      "domains": [
+        "Art",
+        "Clipart",
+        "Product",
+        "Real World"
+      ],
+      "final_row_mean": [
+        72.57,
+        33.98,
+        57.13,
+        68.32
+      ],
+      "diag_mean": [
+        75.46,
+        32.53,
+        56.9,
+        68.32
+      ]
+    },
+    "EcoTTA-Style": {
+      "domains": [
+        "Art",
+        "Clipart",
+        "Product",
+        "Real World"
+      ],
+      "final_row_mean": [
+        21.91,
+        4.93,
+        5.76,
+        9.26
+      ],
+      "diag_mean": [
+        75.46,
+        5.4,
+        6.53,
+        9.26
+      ]
+    },
+    "Fixed-Weight CDA": {
+      "domains": [
+        "Art",
+        "Clipart",
+        "Product",
+        "Real World"
+      ],
+      "final_row_mean": [
+        66.78,
+        42.11,
+        69.3,
+        74.0
+      ],
+      "diag_mean": [
+        75.46,
+        42.62,
+        68.13,
+        74.0
+      ]
+    },
+    "Random-Search CDA": {
+      "domains": [
+        "Art",
+        "Clipart",
+        "Product",
+        "Real World"
+      ],
+      "final_row_mean": [
+        66.96,
+        42.93,
+        70.65,
+        75.1
+      ],
+      "diag_mean": [
+        75.46,
+        43.78,
+        69.2,
+        75.1
+      ]
+    },
+    "SwarmCDA (Ours)": {
+      "domains": [
+        "Art",
+        "Clipart",
+        "Product",
+        "Real World"
+      ],
+      "final_row_mean": [
+        67.31,
+        43.07,
+        70.77,
+        75.4
+      ],
+      "diag_mean": [
+        75.46,
+        43.7,
+        69.38,
+        75.4
+      ]
+    }
+  }
+}
