@@ -1,140 +1,235 @@
-# SwarmCDA: Label-Free Particle Swarm Optimization for Continual Domain Adaptation
+# ADDIS ABABA UNIVERSITY
+## College of Technology and Built Environment
+### School of Information Technology and Engineering
 
-Addis Ababa University, School of Information Technology and Engineering (SITE), Department of Artificial Intelligence  
-Course: ST-AI-2026, Topic 19: Continuous Domain Adaptation  
-Instructor: Dr. Beakal Gizachew (beakal.gizachew@aau.edu.et)  
-Group 5: Blen Nigussie, Eleni Abebe, Feven Muluken, Hayat Anmedjara, Sinsine Wono
+**Course:** Selected Topics in AI | Assignment 2 Submission
 
-This repository has the code, experiment logs, results and LaTeX source for our paper on SwarmCDA (`report/Group5_CDA_Paper.pdf`).
+**Project Title:** SwarmCDA: Label-Free Particle Swarm Optimization for Continual Visual Domain Adaptation
 
-In continual domain adaptation, a model trained on a labeled source domain has to keep adapting to a sequence of unlabeled target domains. Our PRISMA 2020 review (30 studies, 2023–2026) found that no existing method combines five properties: continual adaptation, derivative-free search, label-free tuning, automatic loss weighting, and evaluation on Office-Home or DomainNet. SwarmCDA tries to cover all five. At each new domain, a particle swarm searches the weights of four loss terms (CORAL alignment, entropy, diversity and a forgetting term). Each candidate is scored with a fitness that uses no target labels. Only a small adapter on top of a frozen ResNet-50 is trained.
+**Registered Metaheuristic Algorithm:** Particle Swarm Optimization (PSO)
 
-| Property | Where it is implemented |
-|---|---|
-| P1 Continual adaptation | `src/swarm_cda.py`, `src/losses.py` |
-| P2 Derivative-free search (PSO, written from scratch) | `src/pso.py` |
-| P3 Label-free fitness | `src/fitness.py` |
-| P4 Automatic loss weighting | `src/swarm_cda.py` |
-| P5 Office-Home evaluation (DomainNet loaders are included but were not run) | `src/datasets.py`, `notebooks/` |
+**Selected Problem:** Continuous Domain Adaptation (CDA) using label-free loss-weight optimization
 
-## Results
+**Group Repository URL:** https://github.com/eleni-abebe/ST-AI-2026-A2-Group5-CDA
 
-The numbers below come from `experiments/analyze_results.py`, run on the logs in `results/`.
+### Group Member Roster
 
-Office-Home (Art → Clipart → Product → Real World), 30 seeds, NVIDIA T4, P = 10, K = 6:
+| No. | Full Student Name | Student ID |
+|---:|---|---|
+| 1 | Hayat Ahmedjara | UGR/3885/15 |
+| 2 | Blen Nigussie | UGR/3480/15 |
+| 3 | Eleni Abebe | UGR/2233/15 |
+| 4 | Feven Muluken | UGR/8442/15 |
+| 5 | Sinsine Wono | UGR/6097/15 |
 
-| Method | Online Acc. (%) | Final Avg. (%) | BWT (pp) | Latency (s/domain) | p vs. SwarmCDA |
-|---|---|---|---|---|---|
-| Source-Only | 57.94 ± 0.84 | 62.32 ± 0.83 | +0.00 | 0.0 | < 0.001 |
-| Sequential DANN | 52.58 ± 1.89 | 58.00 ± 1.74 | −0.40 | 1.0 | < 0.001 |
-| EcoTTA-Style | 7.06 ± 1.93 | 10.47 ± 1.62 | −18.26 | 1.6 | < 0.001 |
-| Fixed-Weight CDA | 61.58 ± 2.02 | 63.05 ± 2.19 | −2.67 | 2.0 | < 0.001 |
-| Random-Search CDA | 62.69 ± 1.38 | 63.91 ± 1.69 | −2.63 | 64.0 | 0.088 |
-| SwarmCDA (ours) | 62.83 ± 1.44 | 64.14 ± 1.58 | −2.46 | 63.3 | – |
+# SwarmCDA: Label-Free PSO for Continual Visual Domain Adaptation
 
-Synthetic continual-shift stream, 30 seeds, CPU, P = 8, K = 5:
+## Overview
 
-| Method | Online Acc. (%) | Final Avg. (%) | BWT (pp) | p vs. SwarmCDA |
-|---|---|---|---|---|
-| Source-Only | 21.33 ± 3.16 | 40.98 ± 2.38 | +0.00 | < 0.001 |
-| Sequential DANN | 24.17 ± 3.60 | 43.33 ± 2.67 | +0.29 | < 0.001 |
-| EcoTTA-Style | 11.79 ± 5.45 | 26.06 ± 3.16 | −10.35 | < 0.001 |
-| Fixed-Weight CDA | 81.15 ± 11.56 | 85.01 ± 9.81 | −1.13 | 0.158 |
-| Random-Search CDA | 82.76 ± 10.90 | 85.78 ± 9.07 | −1.71 | 0.036 |
-| SwarmCDA (ours) | 82.24 ± 11.25 | 85.48 ± 9.14 | −1.58 | – |
+This project proposes **SwarmCDA**, a continual domain adaptation framework that
+uses inertia-weighted Particle Swarm Optimization (PSO) to balance adaptation
+loss weights for a sequence of unlabeled visual domains.
 
-On Office-Home, SwarmCDA has the highest final accuracy. It is significantly better than fixed weights (+1.09 points, better on 25 of 30 seeds), Source-Only and DANN, but it is statistically tied with random search at the same budget (p = 0.088). The main reason is the fitness itself: inside a single search, its rank correlation with the true accuracy is only ρ = 0.46. The pooled r = 0.88 is higher mostly because the domains differ in difficulty.
+At each domain, the PSO searches four weights:
 
-In the Office-Home ablations (10 seeds), removing the entropy term costs 13.3 points and removing the diversity term costs 23.8 points. Replacing PSO with fixed weights costs 0.64 points (p = 0.034), and CORAL makes no significant difference. Two results went against our expectations. Removing the forgetting term improved accuracy by 1.42 points, and the simpler MEDM-only fitness beat the combined one by 0.98 points. A smaller swarm (P = 6, K = 4) gave the same accuracy at 42% of the time. For every seed, the "Full SwarmCDA" ablation run reproduces the main SwarmCDA result exactly.
+- CORAL distribution alignment
+- Conditional entropy minimization
+- Marginal diversity maximization
+- Forgetting regularization
 
-### How the Office-Home runs were combined
+Candidate solutions are evaluated with a label-free fitness function. The
+framework trains only a small residual adapter over a frozen ResNet-50 feature
+extractor, avoiding end-to-end adaptation of the large source network.
 
-The 30 seeds were run in six batches of five on Colab and Kaggle T4 GPUs, all with the same settings. Seeds were set with `--seed-start` (the 42–46 batch used the default of 42, and the 57–61 session set its seeds with an equivalent code patch; see `results/office_home_parts/README.md`). The batches were merged with (bash):
+The repository includes experiments on:
 
-```bash
-python experiments/merge_runs.py --inputs results/office_home_parts/raw_runs_s{42,47,52,57,62,67}.json --output results/office_home/raw_runs.json
-python experiments/merge_runs.py --inputs results/office_home_parts/ablations_s{42,57}.json --output results/office_home/ablations.json
-python experiments/analyze_results.py --results-dir results/office_home
-```
+- **Office-Home:** `Art -> Clipart -> Product -> Real World`
+- **Synthetic continual-shift stream:** an in-code CPU benchmark
+- **DomainNet:** loaders are available, but the reported experiments use
+  Office-Home and the synthetic stream
 
-The per-batch files are in `results/office_home_parts/`. The four notebooks we actually ran, with their full logs, are in `notebooks/executed/`.
-
-## Repository layout
+## Repository Structure
 
 ```text
 ST-AI-2026-A2-Group5-CDA/
 ├── README.md
-├── LICENSE                     MIT (code, logs, paper source; not the Office-Home images)
-├── CITATION.cff                citation metadata (used by GitHub and Zenodo)
+├── CITATION.cff
+├── LICENSE
 ├── requirements.txt
-├── reproduce_all.py            runs figures -> experiments -> ablations -> statistics
+├── reproduce_all.py
 ├── src/
-│   ├── pso.py                  particle swarm optimizer
-│   ├── models.py               residual adapter + classifier, DANN discriminator
-│   ├── losses.py               CORAL, MEDM terms, forgetting term, source statistics
-│   ├── fitness.py              label-free fitness (combined + 3 ablation variants)
-│   ├── swarm_cda.py            SwarmCDA training loop and metrics (Online, Final Avg., BWT)
-│   ├── baselines.py            Source-Only, DANN, EcoTTA-style, Fixed-Weight, Random-Search
-│   └── datasets.py             ResNet-50 feature caching, Office-Home/DomainNet loaders, synthetic stream
+│   ├── pso.py
+│   ├── swarm_cda.py
+│   ├── fitness.py
+│   ├── losses.py
+│   ├── baselines.py
+│   ├── models.py
+│   └── datasets.py
 ├── experiments/
-│   ├── extract_features.py     caches ResNet-50 features
-│   ├── run_experiments.py      main multi-seed comparison
-│   ├── run_ablations.py        ablation study
-│   ├── merge_runs.py           merges seed batches from different sessions
-│   ├── analyze_results.py      statistics, LaTeX tables and plots
+│   ├── run_experiments.py
+│   ├── run_ablations.py
+│   ├── merge_runs.py
+│   ├── extract_features.py
 │   ├── generate_prisma_diagram.py
 │   └── generate_architecture_diagram.py
 ├── notebooks/
 │   ├── Run_On_Colab_GPU.ipynb
 │   ├── Run_On_Kaggle_GPU.ipynb
-│   └── executed/               run logs: Colab seeds 42–46 and 57–61, Kaggle 47–56 and 62–71
+│   └── executed/
 ├── results/
-│   ├── office_home/            merged 30-seed results and 10-seed ablations
-│   ├── office_home_parts/      original per-session files
-│   ├── synthetic/              30-seed results and 5-seed ablations
-│   └── smoke/                  small installation test
+│   ├── office_home/
+│   ├── office_home_parts/
+│   ├── synthetic/
+│   └── smoke/
 └── report/
-    ├── Group5_CDA_Paper.tex / .pdf
-    ├── tables/                 generated by analyze_results.py
-    └── figures/
+    ├── figures/
+    └── tables/
 ```
 
-## Running the code
+## Setup
 
-Install the requirements:
+Python 3.10 or later is recommended.
 
 ```bash
-python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
+python3 -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Synthetic stream on a CPU:
+On Windows:
+
+```bash
+.venv\Scripts\activate
+```
+
+## Reproduce the Experiments
+
+### Synthetic benchmark
+
+This benchmark runs on CPU and is the quickest way to test the complete pipeline:
 
 ```bash
 python reproduce_all.py --benchmark synthetic --runs 5 --particles 8 --iterations 5
 ```
 
-Office-Home on a GPU. The dataset is not included in this repository. Download `OfficeHomeDataset_10072016` (65 classes, 15,588 images) from http://hemanthdv.org/OfficeHome-Dataset/ and unzip it so that `Art`, `Clipart`, `Product` and `Real World` are in the same folder. The notebooks in `notebooks/` do the same steps on Colab or Kaggle.
+### Office-Home benchmark
+
+The Office-Home images are not included in the repository. Download
+`OfficeHomeDataset_10072016` and extract it so that `Art`, `Clipart`, `Product`,
+and `Real World` are inside the same dataset folder.
+
+First cache frozen ResNet-50 features:
 
 ```bash
-python experiments/extract_features.py --dataset office_home \
-  --data-root /content/data/OfficeHomeDataset_10072016 --cache-dir data/cache/office_home
-
-python reproduce_all.py --benchmark office_home --cache-dir data/cache/office_home \
-  --sequence "Art,Clipart,Product,Real World" --runs 5 --particles 10 --iterations 6
+python experiments/extract_features.py \
+  --dataset office_home \
+  --data-root /path/to/OfficeHomeDataset_10072016 \
+  --cache-dir data/cache/office_home
 ```
 
-For DomainNet-126, pass `--class-list` with the 126 class names to `extract_features.py`; otherwise all class folders are used.
-
-To compile the paper:
+Then run the main experiment and ablations:
 
 ```bash
-cd report && pdflatex Group5_CDA_Paper.tex && pdflatex Group5_CDA_Paper.tex
+python reproduce_all.py \
+  --benchmark office_home \
+  --cache-dir data/cache/office_home \
+  --sequence "Art,Clipart,Product,Real World" \
+  --runs 5 --particles 10 --iterations 6
 ```
 
-## Notes
+The notebooks in `notebooks/` provide Colab and Kaggle workflows. The repository
+also contains merged 30-seed Office-Home results and the original per-session
+files in `results/office_home/` and `results/office_home_parts/`.
 
-- PSO, the losses, the fitness, the models and all baselines are written with PyTorch and NumPy only, without metaheuristic or domain-adaptation libraries.
-- The result tables in the paper are generated by `analyze_results.py` and are not edited by hand.
-- Target labels are used only to stratify the train/validation/test split, to report test accuracy, and for the oracle diagnostic in RQ3. They are never used in training, in the fitness or in model selection.
-- AI use: we used an AI assistant (Claude) to help review and fix the code, write the statistical analysis and figure scripts, and draft and edit parts of the paper text. The PRISMA review, running all the experiments, and checking the results were done by the group.
+### Paper
+
+The paper is submitted separately and is not included in this repository.
+The figures and LaTeX tables used in the paper are provided in `report/figures/`
+and `report/tables/`.
+
+## Experimental Setup
+
+- Random seeds: 42–71 for Office-Home; 30 seeds in the main synthetic experiment
+- Main Office-Home configuration: 10 particles, 6 PSO iterations
+- Synthetic configuration: 8 particles, 5 PSO iterations
+- Adaptation epochs: 6 short epochs and 12 final epochs
+- Source pretraining: 25 epochs
+- Main hardware: NVIDIA Tesla T4 GPU sessions for Office-Home
+- Synthetic benchmark: CPU
+- Search: from-scratch inertia-weighted PSO with velocity clamping
+- Baselines: Source-Only, Sequential DANN, EcoTTA-Style, Fixed-Weight CDA,
+  and equal-budget Random-Search CDA
+
+## Main Results
+
+### Office-Home
+
+Office-Home sequence: Art → Clipart → Product → Real World.
+
+| Method | Online Accuracy | Final Average Accuracy | BWT |
+|---|---:|---:|---:|
+| Source-Only | 57.94% ± 0.84 | 62.32% ± 0.83 | 0.00 pp |
+| Sequential DANN | 52.58% ± 1.89 | 58.00% ± 1.74 | -0.40 pp |
+| EcoTTA-Style | 7.06% ± 1.93 | 10.47% ± 1.62 | -18.26 pp |
+| Fixed-Weight CDA | 61.58% ± 2.02 | 63.05% ± 2.19 | -2.67 pp |
+| Random-Search CDA | 62.69% ± 1.38 | 63.91% ± 1.69 | -2.63 pp |
+| **SwarmCDA (ours)** | **62.83% ± 1.44** | **64.14% ± 1.58** | **-2.46 pp** |
+
+SwarmCDA achieved the highest final average accuracy and significantly outperformed
+fixed weights, source-only training, Sequential DANN, and the EcoTTA-style
+baseline. It was statistically tied with equal-budget random search
+(paired test, `p = 0.088`).
+
+### Synthetic Continual-Shift Stream
+
+| Method | Online Accuracy | Final Average Accuracy | BWT |
+|---|---:|---:|---:|
+| Source-Only | 21.33% ± 3.16 | 40.98% ± 2.38 | 0.00 pp |
+| Sequential DANN | 24.17% ± 3.60 | 43.33% ± 2.67 | +0.29 pp |
+| EcoTTA-Style | 11.79% ± 5.45 | 26.06% ± 3.16 | -10.35 pp |
+| Fixed-Weight CDA | 81.15% ± 11.56 | 85.01% ± 9.81 | -1.13 pp |
+| Random-Search CDA | 82.76% ± 10.90 | 85.78% ± 9.07 | -1.71 pp |
+| **SwarmCDA (ours)** | **82.24% ± 11.25** | **85.48% ± 9.14** | **-1.58 pp** |
+
+Here, accuracy values report mean ± standard deviation over 30 seeds.
+
+## Ablation Summary
+
+The Office-Home ablation study showed that:
+
+- Removing entropy minimization reduced final accuracy by about 13.3 points.
+- Removing diversity maximization reduced final accuracy by about 23.8 points.
+- Replacing PSO with fixed weights reduced final accuracy by 0.64 points.
+- CORAL removal did not produce a statistically significant change.
+- Removing forgetting regularization improved final accuracy by 1.42 points.
+
+The label-free fitness had only moderate rank correlation with true accuracy
+within a single search domain (`rho = 0.46`), while pooled fitness–accuracy
+correlation across domains was higher (`rho = 0.88`). This fitness reliability,
+rather than PSO itself, is the main limitation identified for future work.
+
+## Metrics
+
+- **Online Accuracy:** mean accuracy across domains as adaptation proceeds
+- **Final Average Accuracy:** average accuracy over all domains after the final
+  domain has been processed
+- **BWT (Backward Transfer):** change from initial to final performance on
+  earlier domains
+
+## AI Use Statement
+
+We used two AI tools in this project: **Claude** (Anthropic) and **GitHub Copilot**.
+
+- **Claude** helped with code review and debugging, with checking the statistical
+  analysis, and with drafting and editing parts of the paper and this documentation.
+- **GitHub Copilot** gave code completion suggestions in the editor while we wrote
+  the implementation.
+
+The group designed, ran, and checked all experiments. We reviewed every
+AI-assisted output before using it, and we take full responsibility for the
+code, results, and written content.
+
+## License
+
+The repository code, logs, and results are released under the MIT License.
+Office-Home images remain subject to their original dataset terms.

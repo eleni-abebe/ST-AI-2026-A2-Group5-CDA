@@ -72,8 +72,7 @@ def main() -> None:
     # Writes results/<benchmark>/* and exports tables/figures into report/ for the paper.
     run_step([py, str(ROOT / "experiments" / "analyze_results.py"), "--results-dir", str(out_dir)])
     print(
-        f"\nDone. Tables: report/tables/{args.benchmark}_*.tex | Figures: report/figures/{args.benchmark}_*.pdf\n"
-        "Recompile the paper:  cd report && pdflatex Group5_CDA_Paper.tex && pdflatex Group5_CDA_Paper.tex"
+        f"\nDone. Tables: report/tables/{args.benchmark}_*.tex | Figures: report/figures/{args.benchmark}_*.pdf"
     )
 
 
