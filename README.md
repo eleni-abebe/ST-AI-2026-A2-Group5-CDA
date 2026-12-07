@@ -12,6 +12,10 @@
 
 **Group Repository URL:** https://github.com/eleni-abebe/ST-AI-2026-A2-Group5-CDA
 
+**Zenodo Archive DOI:** [10.5281/zenodo.24922036](https://doi.org/10.5281/zenodo.24922036)
+
+[![DOI](https://zenodo.org/badge/github/1486092718.svg)](https://doi.org/10.5281/zenodo.24922036)
+
 ### Group Member Roster
 
 | No. | Full Student Name | Student ID |
@@ -205,7 +209,7 @@ The Office-Home ablation study showed that:
 
 The label-free fitness had only moderate rank correlation with true accuracy
 within a single search domain (`rho = 0.46`), while pooled fitness–accuracy
-correlation across domains was higher (`rho = 0.88`). This fitness reliability,
+correlation across domains was higher (Pearson `r = 0.88`). This fitness reliability,
 rather than PSO itself, is the main limitation identified for future work.
 
 ## Metrics
