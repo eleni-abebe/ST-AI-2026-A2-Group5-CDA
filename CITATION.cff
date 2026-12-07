@@ -4,6 +4,7 @@ title: "SwarmCDA: Label-Free Particle Swarm Optimization for Continual Visual Do
 version: "1.0"
 license: MIT
 type: software
+repository-code: "https://github.com/eleni-abebe/ST-AI-2026-A2-Group5-CDA"
 authors:
   - given-names: Blen
     family-names: Nigussie
